@@ -85,7 +85,7 @@ class MainActivity : AppCompatActivity() {
                         Log.e("RESPONSE STATUS", "${resp.status}")
                     }
                 } catch (e: Exception) {
-                    Toast.makeText(this@MainActivity, "Conn err: ${e.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, getString(R.string.conn_err) + e.message, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -103,7 +103,7 @@ class MainActivity : AppCompatActivity() {
                         Log.e("RESPONSE STATUS", "${resp.status}")
                     }
                 } catch (e: Exception) {
-                    Toast.makeText(this@MainActivity, "Conn err: ${e.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, getString(R.string.conn_err) + e.message, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -148,9 +148,9 @@ class MainActivity : AppCompatActivity() {
             contentType(ContentType.Application.Json)
             url {
                 protocol = URLProtocol.HTTP
-                host = "10.0.2.2"
+                host = AppConfig.HOST
                 path("api/login")
-                port = 8080
+                port = AppConfig.PORT
             }
             method = HttpMethod.Post
             setBody(LoginRequest(login, password))
@@ -162,9 +162,9 @@ class MainActivity : AppCompatActivity() {
             contentType(ContentType.Application.Json)
             url {
                 protocol = URLProtocol.HTTP
-                host = "10.0.2.2"
+                host = AppConfig.HOST
                 path("api/register")
-                port = 8080
+                port = AppConfig.PORT
             }
             method = HttpMethod.Post
             setBody(LoginRequest(login, password))
@@ -182,8 +182,8 @@ class MainActivity : AppCompatActivity() {
             client.request {
                 url {
                     protocol = URLProtocol.HTTP
-                    host = "10.0.2.2"
-                    port = 8080
+                    host = AppConfig.HOST
+                    port = AppConfig.PORT
                     path("api/public-gallery")
                 }
                 method = HttpMethod.Get
@@ -207,7 +207,7 @@ class MainActivity : AppCompatActivity() {
             if (imageView.visibility != View.VISIBLE) return
 
             val photo = photos[index]
-            val url = "http://10.0.2.2:8080/api/photos/${photo.user}/${photo.filename}"
+            val url = "http://${AppConfig.HOST}:${AppConfig.PORT}/api/photos/${photo.user}/${photo.filename}"
 
             imageView.animate().alpha(0f).setDuration(500).withEndAction {
                 imageView.load(url)

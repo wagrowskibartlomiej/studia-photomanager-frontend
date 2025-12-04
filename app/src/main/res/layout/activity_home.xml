@@ -39,7 +39,7 @@
             android:id="@+id/iconGallery"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:contentDescription="Gallery"
+            android:contentDescription="@string/gallery"
             android:padding="8dp"
             android:src="@drawable/gallery_thumbnail_24px" />
 
@@ -53,7 +53,7 @@
             android:id="@+id/iconAdmin"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:contentDescription="Admin"
+            android:contentDescription="@string/admin"
             android:padding="8dp"
             android:src="@drawable/manage_accounts_24px" />
     </LinearLayout>

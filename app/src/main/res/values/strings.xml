@@ -1,14 +1,23 @@
 <resources>
-    <string name="app_name">photomanager</string>
+    <string name="app_name">PhotoManager</string>
     <string name="welcome_message">Witaj.</string>
     <string name="your_gallery">Twoja galeria</string>
     <string name="login">Login</string>
-    <string name="passwd">Haslo</string>
-    <string name="log_in">Zaloguj sie</string>
+    <string name="passwd">Hasło</string>
+    <string name="log_in">Zaloguj się</string>
     <string name="register">Zarejestruj</string>
     <string name="log_in_fail">Logowanie nieudane</string>
     <string name="log_in_success">Zalogowano</string>
-    <string name="register_fail">Rejestrowanie nieudane</string>
-    <string name="register_success">Zarejestrowano</string>
-    <string name="upload">Dodaj zdjecie</string>
+    <string name="register_fail">Rejestracja nieudana</string>
+    <string name="register_success">Zarejestrowano pomyślnie</string>
+    <string name="upload">Dodaj zdjęcie</string>
+    <string name="gallery">Galeria</string>
+    <string name="admin">Panel administratora</string>
+    <string name="delete_photo_confirmation_title">Usuwanie zdjęcia</string>
+    <string name="delete_photo_confirmation_message">Czy na pewno chcesz usunąć to zdjęcie?</string>
+    <string name="yes">Tak</string>
+    <string name="no">Nie</string>
+    <string name="unbanned_users">Nie zbanowani użytkownicy</string>
+    <string name="banned_users">Zbanowani użytkownicy</string>
+    <string name="conn_err">Błąd połączenia: </string>
 </resources>

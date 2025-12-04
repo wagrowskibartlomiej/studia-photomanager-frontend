@@ -122,9 +122,9 @@ class HomeActivity : AppCompatActivity() {
         ) {
             url {
                 protocol = URLProtocol.HTTP
-                host = "10.0.2.2"
+                host = AppConfig.HOST
                 path("api/add-photo")
-                port = 8080
+                port = AppConfig.PORT
             }
         }
         Log.d("UPLOAD", "Backend response: $response")
@@ -174,8 +174,8 @@ class HomeActivity : AppCompatActivity() {
             val photos: List<Photo> = APIClient.client.get {
                 url {
                     protocol = URLProtocol.HTTP
-                    host = "10.0.2.2"
-                    port = 8080
+                    host = AppConfig.HOST
+                    port = AppConfig.PORT
                     path("api/photos/${APIClient.userLogin}")
                 }
                 accept(ContentType.Application.Json)
@@ -203,8 +203,8 @@ class HomeActivity : AppCompatActivity() {
                 val byteArray = APIClient.client.get {
                     url {
                         protocol = URLProtocol.HTTP
-                        host = "10.0.2.2"
-                        port = 8080
+                        host = AppConfig.HOST
+                        port = AppConfig.PORT
                         path("api/photos/${APIClient.userLogin}/${photo.filename}")
                     }
                     accept(ContentType.Image.Any)
@@ -293,16 +293,16 @@ class HomeActivity : AppCompatActivity() {
                         setImageResource(R.drawable.cancel_24px)
                         setOnClickListener {
                             AlertDialog.Builder(this@HomeActivity)
-                                .setTitle("Usuwanie zdjęcia")
-                                .setMessage("Czy na pewno chcesz usunąć to zdjęcie?")
-                                .setPositiveButton("Tak") { _, _ ->
+                                .setTitle(R.string.delete_photo_confirmation_title)
+                                .setMessage(R.string.delete_photo_confirmation_message)
+                                .setPositiveButton(R.string.yes) { _, _ ->
                                     lifecycleScope.launch {
                                         deletePhoto(photo.filename)
                                         linlay_imageContainer.removeView(cardView)
                                         rootLayout.removeView(overlay)
                                     }
                                 }
-                                .setNegativeButton("Nie", null)
+                                .setNegativeButton(R.string.no, null)
                                 .show()
                         }
                     }
@@ -341,8 +341,8 @@ class HomeActivity : AppCompatActivity() {
             val response = APIClient.client.post {
                 url {
                     protocol = URLProtocol.HTTP
-                    host = "10.0.2.2"
-                    port = 8080
+                    host = AppConfig.HOST
+                    port = AppConfig.PORT
                     path("api/toggle-public")
                 }
                 contentType(ContentType.Application.Json)
@@ -364,8 +364,8 @@ class HomeActivity : AppCompatActivity() {
             val resp = APIClient.client.request {
                 url {
                     protocol = URLProtocol.HTTP
-                    host = "10.0.2.2"
-                    port = 8080
+                    host = AppConfig.HOST
+                    port = AppConfig.PORT
                     path("api/delete-photo/${APIClient.userLogin}/$filename")
                 }
                 method = HttpMethod.Delete
@@ -396,8 +396,8 @@ class HomeActivity : AppCompatActivity() {
             val users: List<User> = APIClient.client.get {
                 url {
                     protocol = URLProtocol.HTTP
-                    host = "10.0.2.2"
-                    port = 8080
+                    host = AppConfig.HOST
+                    port = AppConfig.PORT
                     path("api/users")
                 }
                 accept(ContentType.Application.Json)
@@ -451,8 +451,8 @@ class HomeActivity : AppCompatActivity() {
                 }
             }
 
-            addUsersSection("Unbanned Users", unbannedUsers)
-            addUsersSection("Banned Users", bannedUsers)
+            addUsersSection(getString(R.string.unbanned_users), unbannedUsers)
+            addUsersSection(getString(R.string.banned_users), bannedUsers)
 
         } catch (e: Exception) {
             Log.e("ADMIN_PANEL", "Error loading admin panel: ${e.message}")
@@ -465,8 +465,8 @@ class HomeActivity : AppCompatActivity() {
             val response = APIClient.client.post {
                 url {
                     protocol = URLProtocol.HTTP
-                    host = "10.0.2.2"
-                    port = 8080
+                    host = AppConfig.HOST
+                    port = AppConfig.PORT
                     path("api/manage-ban")
                 }
                 contentType(ContentType.Application.Json)
