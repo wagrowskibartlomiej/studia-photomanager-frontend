@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">photomanager</string>
+    <string name="welcome_message">Witaj.</string>
+    <string name="your_gallery">Twoja galeria</string>
+    <string name="login">Login</string>
+    <string name="passwd">Haslo</string>
+    <string name="log_in">Zaloguj sie</string>
+    <string name="register">Zarejestruj</string>
+    <string name="log_in_fail">Logowanie nieudane</string>
+    <string name="log_in_success">Zalogowano</string>
+    <string name="register_fail">Rejestrowanie nieudane</string>
+    <string name="register_success">Zarejestrowano</string>
+    <string name="upload">Dodaj zdjecie</string>
+</resources>
